@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { features } from '../data/site';
+import Icon from './Icon.vue';
 
 const accentIcon: Record<string, string> = {
   ai: 'border-vaix-blue/40 bg-vaix-blue/10 text-vaix-cyan',
@@ -33,7 +34,7 @@ const accentIcon: Record<string, string> = {
             class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border text-2xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
             :class="accentIcon[f.accent]"
           >
-            <i :class="f.icon"></i>
+            <Icon :icon="f.icon" />
           </div>
           <h3 class="font-display text-lg font-bold text-white">{{ f.title }}</h3>
           <p class="mt-2.5 text-sm leading-relaxed text-slate-400">{{ f.description }}</p>

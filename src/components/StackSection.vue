@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { stack } from '../data/site';
+import Icon from './Icon.vue';
 </script>
 
 <template>
@@ -19,7 +20,7 @@ import { stack } from '../data/site';
           v-reveal="(i % 3) * 90"
           class="card flex items-center gap-4"
         >
-          <i :class="[s.icon, 'shrink-0 text-3xl text-vaix-cyan sm:text-4xl']"></i>
+          <Icon :icon="s.icon" class="shrink-0 text-3xl text-vaix-cyan sm:text-4xl" />
           <div class="min-w-0">
             <p class="font-bold text-white">{{ s.name }}</p>
             <p class="text-sm text-slate-400">{{ s.detail }}</p>
@@ -40,7 +41,7 @@ import { stack } from '../data/site';
           rel="noopener"
           class="btn-secondary w-full shrink-0 justify-center !px-6 !py-3 text-sm sm:w-auto"
         >
-          <i class="ri-external-link-line"></i> Voir sur Ollama
+          <Icon icon="ri-external-link-line" /> Voir sur Ollama
         </a>
       </div>
     </div>

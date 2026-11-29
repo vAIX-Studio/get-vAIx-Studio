@@ -4,6 +4,7 @@ import NavBar from "./components/NavBar.vue";
 import HeroSection from "./components/HeroSection.vue";
 import FeaturesSection from "./components/FeaturesSection.vue";
 import AgentsSection from "./components/AgentsSection.vue";
+import TeamsSection from "./components/TeamsSection.vue";
 import StackSection from "./components/StackSection.vue";
 import DownloadSection from "./components/DownloadSection.vue";
 import FooterSection from "./components/FooterSection.vue";
@@ -27,6 +28,7 @@ onMounted(() => {
       <HeroSection />
       <FeaturesSection />
       <AgentsSection />
+      <TeamsSection />
       <StackSection />
       <DownloadSection />
     </main>

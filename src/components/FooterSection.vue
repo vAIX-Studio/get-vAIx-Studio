@@ -5,6 +5,7 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix-horizontal.svg`;
 const links = [
   { href: '#fonctionnalites', label: 'Fonctionnalités' },
   { href: '#agents', label: 'Agents' },
+  { href: '#equipes', label: 'Équipes' },
   { href: '#stack', label: 'Stack' },
   { href: '#telecharger', label: 'Télécharger' },
   { href: 'https://github.com/vAIx-Studio/get-vAIx-Studio', label: 'GitHub', external: true },

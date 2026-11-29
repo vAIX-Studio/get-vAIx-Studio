@@ -18,12 +18,24 @@ export interface StackItem {
   detail: string;
 }
 
+export interface TeamFeature {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export interface BetaCta {
+  label: string;
+  href: string;
+  note: string;
+}
+
 export const features: Feature[] = [
   {
     icon: 'ri-cpu-line',
     title: 'Moteur natif Rust 100 % autonome',
     description:
-      "Zéro dépendance Python ou Aider CLI : streaming SSE/NDJSON unifié sur 7 fournisseurs, gestion native du raisonnement, prompt caching, retry exponentiel et support multimodal (images).",
+      "Zéro dépendance Python ou Aider CLI : streaming SSE/NDJSON unifié sur 7 fournisseurs, raisonnement natif des 4 familles de modèles (o1, DeepSeek reasoning_content, Claude thinking, Gemini thought), prompt caching, retry exponentiel et support multimodal (images).",
     accent: 'ai',
   },
   {
@@ -48,6 +60,13 @@ export const features: Feature[] = [
     accent: 'neutral',
   },
   {
+    icon: 'ri-global-line',
+    title: 'Agents web natifs',
+    description:
+      "En plein pipeline, les agents peuvent chercher sur le web (web_search, parsing DuckDuckGo/Bing) et lire des pages entières (fetch_url, HTML nettoyé en markdown) pour fonder leurs décisions sur des sources à jour.",
+    accent: 'ai',
+  },
+  {
     icon: 'ri-cloud-line',
     title: 'Hybride local & cloud',
     description:
@@ -65,14 +84,14 @@ export const features: Feature[] = [
     icon: 'ri-git-branch-line',
     title: 'Git diff, undo granulaire & artefacts',
     description:
-      "Revue des fichiers modifiés ligne par ligne, annulation ciblée par fichier ou restauration globale, et prévisualisation intégrée du code, HTML et SVG générés.",
+      "Revue des fichiers modifiés ligne par ligne, annulation ciblée par fichier, restauration globale ou par checkpoint, et prévisualisation intégrée du code, HTML et SVG générés.",
     accent: 'ai',
   },
   {
     icon: 'ri-dashboard-3-line',
-    title: 'HUD temps réel',
+    title: 'HUD temps réel & audit',
     description:
-      "Télémétrie matérielle native (CPU, GPU, RAM, température), barre de contexte stackée par sous-agent avec compactage /compact, et suivi journalier des quotas de tokens API.",
+      "Télémétrie matérielle native (CPU, GPU, RAM, température), barre de contexte stackée par sous-agent avec compactage /compact, suivi journalier des quotas de tokens API et export complet de la trace de conversation (audit).",
     accent: 'x',
   },
   {
@@ -81,6 +100,13 @@ export const features: Feature[] = [
     description:
       "Serveurs MCP stdio (SQLite, PostgreSQL ou personnalisés) invoqués en boucle agentique, contexte global permanent du projet et mémoire dédiée par conversation.",
     accent: 'neutral',
+  },
+  {
+    icon: 'ri-git-pull-request-line',
+    title: "Git & PR pilotés par l'IA",
+    description:
+      "Gestion de branches complète (création, checkout, fetch/push, branches protégées), commit + PR en un clic avec validation projet auto-détectée et rejouable, titre et bump semver proposés, connexion GitHub en un clic (OAuth Device Flow) et gestion des issues — sans quitter l'IDE.",
+    accent: 'x',
   },
 ];
 
@@ -115,7 +141,7 @@ export const stack: StackItem[] = [
   { icon: 'ri-vuejs-line', name: 'Vue 3.5', detail: 'Interface réactive en TypeScript strict' },
   { icon: 'ri-brush-line', name: 'Tailwind CSS', detail: 'Design system utilitaire sur mesure' },
   { icon: 'ri-smartphone-line', name: 'Tauri v2', detail: 'Binaire desktop natif ultra-léger' },
-  { icon: 'ri-rust-line', name: 'Rust 2021', detail: 'Moteur IA, patcher et repo-map natifs' },
+  { icon: 'ri-braces-line', name: 'Rust 2021', detail: 'Moteur IA, patcher et repo-map natifs' },
   { icon: 'ri-brain-line', name: 'Ollama', detail: 'LLM locaux 8K–16K optimisés GPU' },
   { icon: 'ri-cloud-line', name: '7 fournisseurs cloud', detail: 'Gemini, OpenAI, Anthropic, DeepSeek…' },
 ];
@@ -140,3 +166,30 @@ export const downloads = [
     label: 'Télécharger pour Windows',
   },
 ];
+
+export const teamFeatures: TeamFeature[] = [
+  {
+    icon: 'ri-group-line',
+    title: 'Espaces partagés',
+    description:
+      "Invitez votre équipe dans un espace commun : projets, conversations et artefacts HUD visibles par tous les membres.",
+  },
+  {
+    icon: 'ri-shield-user-line',
+    title: 'Rôles & permissions',
+    description:
+      "Administrateur, contributeur ou lecteur par projet : contrôlez qui lance les agents, valide les diffs et consulte la télémétrie.",
+  },
+  {
+    icon: 'ri-refresh-line',
+    title: 'Synchro temps réel',
+    description:
+      "Conversations, traces d'exécution et quotas de tokens synchronisés en direct entre les postes macOS et Windows de l'équipe.",
+  },
+];
+
+export const betaCta: BetaCta = {
+  label: "S'inscrire à la beta",
+  href: 'mailto:beta@vaix.studio?subject=Inscription%20beta%20%C3%A9quipes',
+  note: "Accès progressif — liste d'attente par ordre d'inscription.",
+};

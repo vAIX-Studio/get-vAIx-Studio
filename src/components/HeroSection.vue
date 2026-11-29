@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { downloads, providers } from '../data/site';
+import Icon from './Icon.vue';
 
 const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix.svg`;
 </script>
@@ -43,11 +44,11 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix.svg`;
             rel="noopener"
             class="btn-primary w-full min-w-0 justify-center !px-4 !py-3.5 text-sm sm:w-auto sm:!px-8 sm:!py-4 sm:text-base"
           >
-            <i :class="[dl.icon, 'shrink-0 text-xl']"></i>
+            <Icon :icon="dl.icon" class="shrink-0 text-xl" />
             <span class="min-w-0 truncate">{{ dl.label }}</span>
           </a>
           <a href="#fonctionnalites" class="btn-secondary w-full min-w-0 justify-center !px-4 !py-3.5 text-sm sm:w-auto sm:!px-8 sm:!py-4 sm:text-base">
-            <i class="ri-compass-3-line shrink-0 text-xl"></i>
+            <Icon icon="ri-compass-3-line" class="shrink-0 text-xl" />
             <span class="min-w-0">Découvrir</span>
           </a>
         </div>
@@ -81,7 +82,7 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix.svg`;
             <div class="min-w-0 rounded-xl bg-white/[0.03] p-3">
               <p class="mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">Projets</p>
               <div v-for="n in ['api-gateway', 'landing-v3', 'cli-tools']" :key="n" class="mb-1.5 flex min-w-0 items-center gap-1.5 font-mono text-[11px] text-slate-400">
-                <i class="ri-folder-2-line shrink-0 text-vaix-blue"></i><span class="truncate">{{ n }}</span>
+                <Icon icon="ri-folder-2-line" class="shrink-0 text-vaix-blue" /><span class="truncate">{{ n }}</span>
               </div>
             </div>
             <div class="min-w-0 rounded-xl bg-white/[0.03] p-3">

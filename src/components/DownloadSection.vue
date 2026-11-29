@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { downloads } from "../data/site";
+import Icon from "./Icon.vue";
 </script>
 
 <template>
@@ -23,7 +24,7 @@ import { downloads } from "../data/site";
           rel="noopener"
           class="group relative flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-left transition-all duration-300 hover:border-vaix-cyan/40 hover:bg-white/[0.08] sm:gap-5 sm:p-6"
         >
-          <span class="shrink-0 text-3xl text-vaix-cyan sm:text-4xl"><i :class="d.icon"></i></span>
+          <span class="shrink-0 text-3xl text-vaix-cyan sm:text-4xl"><Icon :icon="d.icon" /></span>
           <span class="min-w-0 flex-1">
             <span class="block truncate text-base font-bold text-white sm:text-lg">{{ d.os }}</span>
             <span class="block text-xs text-slate-400 sm:text-sm">{{ d.detail }}</span>

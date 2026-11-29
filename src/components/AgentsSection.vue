@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { agents } from '../data/site';
+import Icon from './Icon.vue';
 </script>
 
 <template>
@@ -18,9 +19,9 @@ import { agents } from '../data/site';
             cloud : l'orchestrateur enchaîne les étapes, auto-corrige la compilation et trace chaque décision.
           </p>
           <div v-reveal="240" class="mt-8 flex flex-wrap gap-3">
-            <span class="badge !normal-case !tracking-normal"><i class="ri-check-line text-emerald-400"></i> Auto-correction cargo check / vue-tsc</span>
-            <span class="badge !normal-case !tracking-normal"><i class="ri-check-line text-emerald-400"></i> Trace d'exécution par étape</span>
-            <span class="badge !normal-case !tracking-normal"><i class="ri-check-line text-emerald-400"></i> Routage hybride local / cloud</span>
+            <span class="badge !normal-case !tracking-normal"><Icon icon="ri-check-line" class="text-emerald-400" /> Auto-correction cargo check / vue-tsc</span>
+            <span class="badge !normal-case !tracking-normal"><Icon icon="ri-check-line" class="text-emerald-400" /> Trace d'exécution par étape</span>
+            <span class="badge !normal-case !tracking-normal"><Icon icon="ri-check-line" class="text-emerald-400" /> Routage hybride local / cloud</span>
           </div>
         </div>
 
@@ -36,7 +37,7 @@ import { agents } from '../data/site';
             </span>
             <div class="min-w-0 flex-1">
               <p class="flex items-center gap-2 font-bold text-white">
-                <i :class="[a.icon, 'shrink-0 text-vaix-cyan']"></i>
+                <Icon :icon="a.icon" class="shrink-0 text-vaix-cyan" />
                 <span class="truncate sm:whitespace-normal">{{ a.name }}</span>
               </p>
               <p class="mt-0.5 text-sm leading-snug text-slate-400">{{ a.mission }}</p>
