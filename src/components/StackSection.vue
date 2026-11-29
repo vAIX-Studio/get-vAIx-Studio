@@ -30,7 +30,7 @@ import Icon from './Icon.vue';
 
       <div v-reveal class="card mt-8 flex flex-col items-center gap-4 text-center sm:mt-10 md:flex-row md:justify-between md:text-left">
         <div class="min-w-0">
-          <p class="font-bold text-white">Modèle local recommandé</p>
+          <p class="font-bold text-white">Exemple de LLM local simple d'installation</p>
           <p class="mt-1 break-words font-mono text-xs text-slate-400 sm:text-sm">
             qwen2.5-coder:7b-instruct-q5_K_M — 16K de contexte 100 % en VRAM sur 8 Go avec Flash Attention + KV cache q8_0
           </p>

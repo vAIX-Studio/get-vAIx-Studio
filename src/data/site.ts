@@ -49,7 +49,7 @@ export const features: Feature[] = [
     icon: 'ri-team-line',
     title: 'Orchestration multi-agents',
     description:
-      "3 rôles spécialisés — architecte/orchestrateur, designer UX/UI · codeur · refactoring et reviewer — routables indépendamment vers Ollama ou le cloud, avec le cartographe 0-tok embarqué dans le moteur, auto-correction de compilation (cargo check / vue-tsc) et trace d'exécution détaillée.",
+      "3 rôles spécialisés — architecte/orchestrateur, designer UX/UI · codeur · refactoring et reviewer — routables indépendamment vers un LLM local ou le cloud, avec le cartographe 0-tok embarqué dans le moteur, auto-correction de compilation (cargo check / vue-tsc) et trace d'exécution détaillée.",
     accent: 'ai',
   },
   {
@@ -70,7 +70,7 @@ export const features: Feature[] = [
     icon: 'ri-cloud-line',
     title: 'Hybride local & cloud',
     description:
-      "Ollama en local avec diagnostic temps réel et démarrage automatique, plus Gemini, OpenAI, Anthropic, DeepSeek, OpenRouter, Groq, Cerebras et Mistral avec découverte auto des modèles.",
+      "LLM local avec diagnostic temps réel et démarrage automatique, plus Gemini, OpenAI, Anthropic, DeepSeek, OpenRouter, Groq, Cerebras et Mistral avec découverte auto des modèles.",
     accent: 'x',
   },
   {
@@ -142,12 +142,12 @@ export const stack: StackItem[] = [
   { icon: 'ri-brush-line', name: 'Tailwind CSS', detail: 'Design system utilitaire sur mesure' },
   { icon: 'ri-smartphone-line', name: 'Tauri v2', detail: 'Binaire desktop natif ultra-léger' },
   { icon: 'ri-braces-line', name: 'Rust 2021', detail: 'Moteur IA, patcher et repo-map natifs' },
-  { icon: 'ri-brain-line', name: 'Ollama', detail: 'LLM locaux 8K–16K optimisés GPU' },
+  { icon: 'ri-brain-line', name: 'Ollama, Llama.cpp, LM Studio,...', detail: 'LLM locaux 8K–16K optimisés GPU' },
   { icon: 'ri-cloud-line', name: '7 fournisseurs cloud', detail: 'Gemini, OpenAI, Anthropic, DeepSeek…' },
 ];
 
 export const providers: string[] = [
-  'Gemini', 'OpenAI', 'Anthropic', 'DeepSeek', 'OpenRouter', 'Groq', 'Cerebras', 'Mistral', 'Ollama local',
+  'Gemini', 'OpenAI', 'Anthropic', 'DeepSeek', 'OpenRouter', 'Groq', 'Cerebras', 'Mistral', 'LLM local',
 ];
 
 export const downloads = [
@@ -178,7 +178,7 @@ export const teamFeatures: TeamFeature[] = [
     icon: 'ri-shield-user-line',
     title: 'Rôles & permissions',
     description:
-      "Administrateur, contributeur ou lecteur par projet : contrôlez qui lance les agents, valide les diffs et consulte la télémétrie.",
+      "Lead ou développeur par projet : contrôlez, partagez et harmonisez les agents de votre équipe, consultez la télémétrie.",
   },
   {
     icon: 'ri-refresh-line',

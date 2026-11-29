@@ -15,7 +15,7 @@ const accentIcon: Record<string, string> = {
       <div class="mx-auto max-w-2xl text-center">
         <p v-reveal class="badge mb-5">Fonctionnalités</p>
         <h2 v-reveal="80" class="section-title">
-          Un IDE pensé pour <span class="text-gradient-ai">l'ère agentique</span>
+          Un assistant pensé pour <span class="text-gradient-ai">l'ère agentique</span>
         </h2>
         <p v-reveal="160" class="mt-5 text-base text-slate-400 sm:text-lg">
           Chaque brique de &gt;AIx STUDIO est conçue pour que 3 agents IA spécialisés produisent du code

@@ -36,9 +36,9 @@ import Icon from "./Icon.vue";
       </div>
 
       <p v-reveal="320" class="mt-8 px-2 text-xs leading-relaxed text-slate-500 sm:text-sm">
-        Besoin d'Ollama en local ?
+        Besoin d'un LLM en local ?
         <a href="https://ollama.com/download" target="_blank" rel="noopener" class="text-vaix-cyan hover:underline">ollama.com/download</a>
-        · Modèle recommandé :
+        · Modèle recommandé pour 8Go de VRAM :
         <code class="mt-1 inline-block rounded bg-white/5 px-2 py-1 font-mono text-[11px] text-emerald-300 sm:mt-0 sm:text-xs">qwen2.5-coder:7b-instruct-q5_K_M</code>
       </p>
     </div>

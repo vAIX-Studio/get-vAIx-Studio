@@ -15,13 +15,14 @@ import Icon from './Icon.vue';
           </h2>
           <p v-reveal="160" class="mt-5 text-base text-slate-400 sm:text-lg">
             Le <strong class="text-slate-200">Cartographe 0-tok</strong> est embarqué directement dans le moteur de
-            &gt;AIx STUDIO. Les 3 rôles spécialisés sont routables indépendamment vers Ollama ou un fournisseur
+            &gt;AIx STUDIO. Les 3 rôles spécialisés sont routables indépendamment vers votre LLM local ou un fournisseur
             cloud : l'orchestrateur enchaîne les étapes, auto-corrige la compilation et trace chaque décision.
           </p>
           <div v-reveal="240" class="mt-8 flex flex-wrap gap-3">
-            <span class="badge !normal-case !tracking-normal"><Icon icon="ri-check-line" class="text-emerald-400" /> Auto-correction cargo check / vue-tsc</span>
+            <span class="badge !normal-case !tracking-normal"><Icon icon="ri-check-line" class="text-emerald-400" /> Auto-correction pré-build</span>
             <span class="badge !normal-case !tracking-normal"><Icon icon="ri-check-line" class="text-emerald-400" /> Trace d'exécution par étape</span>
-            <span class="badge !normal-case !tracking-normal"><Icon icon="ri-check-line" class="text-emerald-400" /> Routage hybride local / cloud</span>
+            <span class="badge !normal-case !tracking-normal"><Icon icon="ri-check-line" class="text-emerald-400" /> Routage hybride automatique local / cloud</span>
+            <span class="badge !normal-case !tracking-normal"><Icon icon="ri-check-line" class="text-emerald-400" /> Analyse et implémentation automatique des signatures de fonctions</span>
           </div>
         </div>
 

@@ -20,7 +20,7 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix.svg`;
             <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
             <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
           </span>
-          <span class="min-w-0 break-words text-left normal-case tracking-normal sm:text-center sm:uppercase sm:tracking-widest">IDE desktop de pair-programming IA — moteur natif Rust</span>
+          <span class="min-w-0 break-words text-left normal-case tracking-normal sm:text-center sm:uppercase sm:tracking-widest">Assistant desktop de pair-programming IA — moteur natif Rust</span>
         </div>
 
         <h1 v-reveal="80" class="break-words font-display text-3xl font-black leading-[1.12] tracking-tight text-white [hyphens:auto] sm:text-5xl sm:leading-[1.1] xl:text-[4.25rem] xl:leading-[1.08]">
@@ -31,8 +31,8 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix.svg`;
 
         <p v-reveal="160" class="mx-auto mt-6 max-w-xl break-words text-base leading-relaxed text-slate-400 sm:mt-7 sm:text-lg xl:mx-0">
           <strong class="text-slate-200">&gt;AIx STUDIO</strong> embarque un moteur d'édition de code
-          100&nbsp;% natif en Rust, une orchestration de 3 agents spécialisés, et un mode hybride
-          Ollama local + fournisseurs cloud — le tout dans une app desktop macOS &amp; Windows.
+          100&nbsp;% natif en Rust, une orchestration de 3 agents spécialisés totalement apramétrables, et un mode hybride
+          LLM local + fournisseurs cloud. Le tout dans une app desktop macOS &amp; Windows.
         </p>
 
         <div v-reveal="240" class="mt-8 flex w-full max-w-full flex-col items-stretch justify-center gap-4 sm:mt-10 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center xl:justify-start">
