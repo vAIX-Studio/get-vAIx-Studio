@@ -43,7 +43,7 @@ export const features: Feature[] = [
     icon: 'ri-cpu-line',
     title: 'Moteur natif Rust 100 % autonome',
     description:
-      "Zéro dépendance Python ou Aider CLI : streaming SSE/NDJSON unifié sur 7 fournisseurs, raisonnement natif des 4 familles de modèles (o1, DeepSeek reasoning_content, Claude thinking, Gemini thought), prompt caching, retry exponentiel et support multimodal (images).",
+      "Zéro dépendance : streaming SSE/NDJSON unifié sur 7 fournisseurs, raisonnement natif des 4 familles de modèles (o1, DeepSeek reasoning_content, Claude thinking, Gemini thought), prompt caching, retry exponentiel et support multimodal (images).",
     accent: 'ai',
   },
   {
@@ -57,14 +57,14 @@ export const features: Feature[] = [
     icon: 'ri-team-line',
     title: 'Orchestration multi-agents',
     description:
-      "3 rôles spécialisés — architecte/orchestrateur, designer UX/UI · codeur · refactoring et reviewer — routables indépendamment vers un LLM local ou le cloud, avec le cartographe 0-tok embarqué dans le moteur, auto-correction de compilation (cargo check / vue-tsc) et trace d'exécution détaillée.",
+      "3 rôles spécialisés - architecte/orchestrateur, designer UX/UI · codeur · refactoring et reviewer - routables indépendamment vers un LLM local ou le cloud, avec le cartographe 0-tok embarqué dans le moteur, auto-correction de compilation et trace d'exécution détaillée.",
     accent: 'ai',
   },
   {
     icon: 'ri-map-2-line',
     title: 'Repo-Map & outils natifs',
     description:
-      "Indexation multi-langages budgétée en tokens, respect natif de .gitignore / .aiderignore, et outils agentiques intégrés : read_file, search_code, write_file, run_command…",
+      "Indexation multi-langages budgétée en tokens, respect natif de .gitignore / .vaixignore, et outils agentiques intégrés : read_file, search_code, write_file, run_command…",
     accent: 'neutral',
   },
   {
@@ -78,21 +78,21 @@ export const features: Feature[] = [
     icon: 'ri-cloud-line',
     title: 'Hybride local & cloud',
     description:
-      "LLM local avec diagnostic temps réel et démarrage automatique, plus Gemini, OpenAI, Anthropic, DeepSeek, OpenRouter, Groq, Cerebras et Mistral avec découverte auto des modèles.",
+      "LLM local avec diagnostic temps réel, plus Gemini, OpenAI, Anthropic, DeepSeek, OpenRouter, Groq, Cerebras et Mistral avec découverte auto des modèles.",
     accent: 'x',
   },
   {
     icon: 'ri-layout-3-line',
     title: 'Espace de travail 3 panneaux',
     description:
-      "Menu multi-projets avec conversations auto-titrées, discussion temps réel avec mentions @file / @tool / @mcp et pièces jointes, tiroir de code redimensionnable en split 50/50.",
+      "Menu multi-projets avec conversations auto-titrées, discussion temps réel avec mentions @file / @tool / @mcp et pièces jointes, tiroir de code review redimensionnable.",
     accent: 'neutral',
   },
   {
     icon: 'ri-git-branch-line',
     title: 'Git diff, undo granulaire & artefacts',
     description:
-      "Revue des fichiers modifiés ligne par ligne, annulation ciblée par fichier, restauration globale ou par checkpoint, et prévisualisation intégrée du code, HTML et SVG générés.",
+      "Revue des fichiers modifiés ligne par ligne, annulation ciblée par fichier, restauration globale ou par checkpoint, et prévisualisation intégrée du code, HTML, Markdown et SVG générés.",
     accent: 'ai',
   },
   {
@@ -106,14 +106,14 @@ export const features: Feature[] = [
     icon: 'ri-database-2-line',
     title: 'MCP & mémoire projet',
     description:
-      "Serveurs MCP stdio (SQLite, PostgreSQL ou personnalisés) invoqués en boucle agentique, contexte global permanent du projet et mémoire dédiée par conversation.",
+      "Serveurs MCP stdio (SQLite, PostgreSQL, FileSystem, Fetch/HTTP, Github, SSE ou personnalisés) invoqués en boucle agentique, contexte global permanent du projet et mémoire dédiée par conversation.",
     accent: 'neutral',
   },
   {
     icon: 'ri-git-pull-request-line',
     title: "Git & PR pilotés par l'IA",
     description:
-      "Gestion de branches complète (création, checkout, fetch/push, branches protégées), commit + PR en un clic avec validation projet auto-détectée et rejouable, titre et bump semver proposés, connexion GitHub en un clic (OAuth Device Flow) et gestion des issues — sans quitter l'IDE.",
+      "Gestion de branches complète (création, checkout, fetch/push, branches protégées), commit + PR en un clic avec validation projet auto-détectée et rejouable, titre et bump semver proposés, connexion GitHub en un clic (OAuth Device Flow) et gestion des issues - sans quitter >AIx Studio.",
     accent: 'x',
   },
 ];
