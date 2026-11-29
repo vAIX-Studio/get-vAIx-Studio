@@ -3,7 +3,9 @@ import { onMounted, ref } from "vue";
 import NavBar from "./components/NavBar.vue";
 import HeroSection from "./components/HeroSection.vue";
 import FeaturesSection from "./components/FeaturesSection.vue";
+import IntegrationsSection from "./components/IntegrationsSection.vue";
 import AgentsSection from "./components/AgentsSection.vue";
+import TeamsSection from "./components/TeamsSection.vue";
 import StackSection from "./components/StackSection.vue";
 import DownloadSection from "./components/DownloadSection.vue";
 import FooterSection from "./components/FooterSection.vue";
@@ -27,6 +29,8 @@ onMounted(() => {
       <HeroSection />
       <FeaturesSection />
       <AgentsSection />
+      <IntegrationsSection />
+      <TeamsSection />
       <StackSection />
       <DownloadSection />
     </main>

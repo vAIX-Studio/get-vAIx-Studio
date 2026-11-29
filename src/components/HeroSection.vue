@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { downloads, providers } from '../data/site';
+import Icon from './Icon.vue';
 
 const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix.svg`;
 </script>
@@ -19,7 +20,7 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix.svg`;
             <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
             <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
           </span>
-          <span class="min-w-0 break-words text-left normal-case tracking-normal sm:text-center sm:uppercase sm:tracking-widest">IDE desktop de pair-programming IA — moteur natif Rust</span>
+          <span class="min-w-0 break-words text-left normal-case tracking-normal sm:text-center sm:uppercase sm:tracking-widest">Assistant desktop de pair-programming IA — moteur natif Rust</span>
         </div>
 
         <h1 v-reveal="80" class="break-words font-display text-3xl font-black leading-[1.12] tracking-tight text-white [hyphens:auto] sm:text-5xl sm:leading-[1.1] xl:text-[4.25rem] xl:leading-[1.08]">
@@ -30,8 +31,8 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix.svg`;
 
         <p v-reveal="160" class="mx-auto mt-6 max-w-xl break-words text-base leading-relaxed text-slate-400 sm:mt-7 sm:text-lg xl:mx-0">
           <strong class="text-slate-200">&gt;AIx STUDIO</strong> embarque un moteur d'édition de code
-          100&nbsp;% natif en Rust, une orchestration de 3 agents spécialisés, et un mode hybride
-          Ollama local + fournisseurs cloud — le tout dans une app desktop macOS &amp; Windows.
+          100&nbsp;% natif en Rust, une orchestration de 3 agents spécialisés totalement apramétrables, et un mode hybride
+          LLM local + fournisseurs cloud. Le tout dans une app desktop macOS &amp; Windows.
         </p>
 
         <div v-reveal="240" class="mt-8 flex w-full max-w-full flex-col items-stretch justify-center gap-4 sm:mt-10 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center xl:justify-start">
@@ -43,11 +44,11 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix.svg`;
             rel="noopener"
             class="btn-primary w-full min-w-0 justify-center !px-4 !py-3.5 text-sm sm:w-auto sm:!px-8 sm:!py-4 sm:text-base"
           >
-            <i :class="[dl.icon, 'shrink-0 text-xl']"></i>
+            <Icon :icon="dl.icon" class="shrink-0 text-xl" />
             <span class="min-w-0 truncate">{{ dl.label }}</span>
           </a>
           <a href="#fonctionnalites" class="btn-secondary w-full min-w-0 justify-center !px-4 !py-3.5 text-sm sm:w-auto sm:!px-8 sm:!py-4 sm:text-base">
-            <i class="ri-compass-3-line shrink-0 text-xl"></i>
+            <Icon icon="ri-compass-3-line" class="shrink-0 text-xl" />
             <span class="min-w-0">Découvrir</span>
           </a>
         </div>
@@ -81,7 +82,7 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix.svg`;
             <div class="min-w-0 rounded-xl bg-white/[0.03] p-3">
               <p class="mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">Projets</p>
               <div v-for="n in ['api-gateway', 'landing-v3', 'cli-tools']" :key="n" class="mb-1.5 flex min-w-0 items-center gap-1.5 font-mono text-[11px] text-slate-400">
-                <i class="ri-folder-2-line shrink-0 text-vaix-blue"></i><span class="truncate">{{ n }}</span>
+                <Icon icon="ri-folder-2-line" class="shrink-0 text-vaix-blue" /><span class="truncate">{{ n }}</span>
               </div>
             </div>
             <div class="min-w-0 rounded-xl bg-white/[0.03] p-3">

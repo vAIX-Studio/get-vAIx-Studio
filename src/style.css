@@ -51,6 +51,12 @@
   .text-gradient-x {
     @apply bg-gradient-to-r from-vaix-pink via-vaix-red to-vaix-orange bg-clip-text text-transparent;
   }
+  /* Cadre spécifique « Équipes (Beta) » : bordure dégradée conique + halo */
+  .beta-frame {
+    @apply relative overflow-hidden rounded-3xl p-[1.5px];
+    background: conic-gradient(from 180deg, #6ee7ff, #538bf6, #7c3aed, #d81b60, #fb8c1a, #6ee7ff);
+    box-shadow: 0 0 44px rgba(124, 58, 237, 0.35), 0 14px 64px rgba(83, 139, 246, 0.2);
+  }
 }
 
 /* ---- Animations d'apparition au scroll ---- */

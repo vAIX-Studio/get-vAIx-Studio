@@ -18,6 +18,26 @@ export interface StackItem {
   detail: string;
 }
 
+export interface TeamFeature {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export interface BetaCta {
+  label: string;
+  href: string;
+  note: string;
+}
+
+export interface Integration {
+  name: string;
+  description: string;
+  icon: string;
+  status: 'active' | 'soon';
+  accent: string;
+}
+
 export const features: Feature[] = [
   {
     icon: 'ri-cpu-line',
@@ -37,7 +57,7 @@ export const features: Feature[] = [
     icon: 'ri-team-line',
     title: 'Orchestration multi-agents',
     description:
-      "3 rôles spécialisés — architecte/orchestrateur, designer UX/UI · codeur · refactoring et reviewer — routables indépendamment vers Ollama ou le cloud, avec le cartographe 0-tok embarqué dans le moteur, auto-correction de compilation (cargo check / vue-tsc) et trace d'exécution détaillée.",
+      "3 rôles spécialisés — architecte/orchestrateur, designer UX/UI · codeur · refactoring et reviewer — routables indépendamment vers un LLM local ou le cloud, avec le cartographe 0-tok embarqué dans le moteur, auto-correction de compilation (cargo check / vue-tsc) et trace d'exécution détaillée.",
     accent: 'ai',
   },
   {
@@ -58,7 +78,7 @@ export const features: Feature[] = [
     icon: 'ri-cloud-line',
     title: 'Hybride local & cloud',
     description:
-      "Ollama en local avec diagnostic temps réel et démarrage automatique, plus Gemini, OpenAI, Anthropic, DeepSeek, OpenRouter, Groq, Cerebras et Mistral avec découverte auto des modèles.",
+      "LLM local avec diagnostic temps réel et démarrage automatique, plus Gemini, OpenAI, Anthropic, DeepSeek, OpenRouter, Groq, Cerebras et Mistral avec découverte auto des modèles.",
     accent: 'x',
   },
   {
@@ -129,13 +149,13 @@ export const stack: StackItem[] = [
   { icon: 'ri-vuejs-line', name: 'Vue 3.5', detail: 'Interface réactive en TypeScript strict' },
   { icon: 'ri-brush-line', name: 'Tailwind CSS', detail: 'Design system utilitaire sur mesure' },
   { icon: 'ri-smartphone-line', name: 'Tauri v2', detail: 'Binaire desktop natif ultra-léger' },
-  { icon: 'ri-rust-line', name: 'Rust 2021', detail: 'Moteur IA, patcher et repo-map natifs' },
-  { icon: 'ri-brain-line', name: 'Ollama', detail: 'LLM locaux 8K–16K optimisés GPU' },
+  { icon: 'ri-braces-line', name: 'Rust 2021', detail: 'Moteur IA, patcher et repo-map natifs' },
+  { icon: 'ri-brain-line', name: 'Ollama, Llama.cpp, LM Studio,...', detail: 'LLM locaux 8K–16K optimisés GPU' },
   { icon: 'ri-cloud-line', name: '7 fournisseurs cloud', detail: 'Gemini, OpenAI, Anthropic, DeepSeek…' },
 ];
 
 export const providers: string[] = [
-  'Gemini', 'OpenAI', 'Anthropic', 'DeepSeek', 'OpenRouter', 'Groq', 'Cerebras', 'Mistral', 'Ollama local',
+  'Gemini', 'OpenAI', 'Anthropic', 'DeepSeek', 'OpenRouter', 'Groq', 'Cerebras', 'Mistral', 'LLM local',
 ];
 
 export const downloads = [
@@ -152,5 +172,60 @@ export const downloads = [
     icon: 'ri-windows-fill',
     href: 'https://github.com/vAIx-Studio/get-vAIx-Studio/releases',
     label: 'Télécharger pour Windows',
+  },
+];
+
+export const teamFeatures: TeamFeature[] = [
+  {
+    icon: 'ri-group-line',
+    title: 'Espaces partagés',
+    description:
+      "Invitez votre équipe dans un espace commun : projets, conversations et artefacts HUD visibles par tous les membres.",
+  },
+  {
+    icon: 'ri-shield-user-line',
+    title: 'Rôles & permissions',
+    description:
+      "Lead ou développeur par projet : contrôlez, partagez et harmonisez les agents de votre équipe, consultez la télémétrie.",
+  },
+  {
+    icon: 'ri-refresh-line',
+    title: 'Synchro temps réel',
+    description:
+      "Conversations, traces d'exécution et quotas de tokens synchronisés en direct entre les postes macOS et Windows de l'équipe.",
+  },
+];
+
+export const betaCta: BetaCta = {
+  label: "S'inscrire à la beta",
+  href: 'mailto:beta@vaix.studio?subject=Inscription%20beta%20%C3%A9quipes',
+  note: "Accès progressif — liste d'attente par ordre d'inscription.",
+};
+
+/** Intégrations tierces connectables à >AIx STUDIO (affichées dans le bloc « Intégrations »). */
+export const integrations: Integration[] = [
+  {
+    icon: 'ri-github-fill',
+    name: 'GitHub',
+    description:
+      "OAuth Device Flow en un clic : branches, commits, pull requests et issues pilotés par l'IA, directement depuis la conversation.",
+    status: 'active',
+    accent: 'from-vaix-cyan to-vaix-blue',
+  },
+  {
+    icon: 'ri-trello-fill',
+    name: 'Trello',
+    description:
+      'Vos tableaux et cartes deviennent des tâches actionnables : les agents lisent le board, créent des branches et mettent à jour les cartes.',
+    status: 'active',
+    accent: 'from-vaix-blue to-vaix-violet',
+  },
+  {
+    icon: 'ri-rocket-line',
+    name: "D'autres intégrations",
+    description:
+      'Slack, Jira, Linear, Notion, GitLab, Figma… de nouvelles connexions arrivent bientôt pour alimenter encore plus le contexte de vos agents.',
+    status: 'soon',
+    accent: 'from-vaix-violet to-vaix-pink',
   },
 ];

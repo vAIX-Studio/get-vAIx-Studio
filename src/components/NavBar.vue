@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue';
+import Icon from './Icon.vue';
 
 const scrolled = ref(false);
 const open = ref(false);
@@ -9,6 +10,7 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/logo-vaix-horizontal.svg`;
 const links = [
   { href: '#fonctionnalites', label: 'Fonctionnalités' },
   { href: '#agents', label: 'Agents' },
+  { href: '#equipes', label: 'Équipes (Beta)' },
   { href: '#stack', label: 'Stack' },
   { href: '#telecharger', label: 'Télécharger' },
 ];
@@ -68,7 +70,7 @@ onUnmounted(() => {
           href="#telecharger"
           class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-vaix-cyan via-vaix-blue to-vaix-violet px-5 py-2.5 text-sm font-bold text-white shadow-glow transition-all duration-300 hover:scale-105 hover:shadow-glow-lg"
         >
-          <i class="ri-download-2-line text-base"></i>
+          <Icon icon="ri-download-2-line" class="text-base" />
           Télécharger
         </a>
       </div>
@@ -82,7 +84,7 @@ onUnmounted(() => {
         :aria-label="open ? 'Fermer le menu' : 'Ouvrir le menu'"
         @click="open = !open"
       >
-        <i :class="open ? 'ri-close-line' : 'ri-menu-line'"></i>
+        <Icon :icon="open ? 'ri-close-line' : 'ri-menu-line'" />
       </button>
     </nav>
 
@@ -106,7 +108,7 @@ onUnmounted(() => {
         class="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-vaix-cyan via-vaix-blue to-vaix-violet px-5 py-3 text-sm font-bold text-white shadow-glow"
         @click="closeMenu"
       >
-        <i class="ri-download-2-line text-base"></i>
+        <Icon icon="ri-download-2-line" class="text-base" />
         Télécharger
       </a>
     </div>
