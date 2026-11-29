@@ -30,6 +30,14 @@ export interface BetaCta {
   note: string;
 }
 
+export interface Integration {
+  name: string;
+  description: string;
+  icon: string;
+  status: 'active' | 'soon';
+  accent: string;
+}
+
 export const features: Feature[] = [
   {
     icon: 'ri-cpu-line',
@@ -193,3 +201,31 @@ export const betaCta: BetaCta = {
   href: 'mailto:beta@vaix.studio?subject=Inscription%20beta%20%C3%A9quipes',
   note: "Accès progressif — liste d'attente par ordre d'inscription.",
 };
+
+/** Intégrations tierces connectables à >AIx STUDIO (affichées dans le bloc « Intégrations »). */
+export const integrations: Integration[] = [
+  {
+    icon: 'ri-github-fill',
+    name: 'GitHub',
+    description:
+      "OAuth Device Flow en un clic : branches, commits, pull requests et issues pilotés par l'IA, directement depuis la conversation.",
+    status: 'active',
+    accent: 'from-vaix-cyan to-vaix-blue',
+  },
+  {
+    icon: 'ri-trello-fill',
+    name: 'Trello',
+    description:
+      'Vos tableaux et cartes deviennent des tâches actionnables : les agents lisent le board, créent des branches et mettent à jour les cartes.',
+    status: 'active',
+    accent: 'from-vaix-blue to-vaix-violet',
+  },
+  {
+    icon: 'ri-rocket-line',
+    name: "D'autres intégrations",
+    description:
+      'Slack, Jira, Linear, Notion, GitLab, Figma… de nouvelles connexions arrivent bientôt pour alimenter encore plus le contexte de vos agents.',
+    status: 'soon',
+    accent: 'from-vaix-violet to-vaix-pink',
+  },
+];
