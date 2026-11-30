@@ -57,6 +57,22 @@
     background: conic-gradient(from 180deg, #6ee7ff, #538bf6, #7c3aed, #d81b60, #fb8c1a, #6ee7ff);
     box-shadow: 0 0 44px rgba(124, 58, 237, 0.35), 0 14px 64px rgba(83, 139, 246, 0.2);
   }
+  /* Champs de formulaire (modale bêta) — harmonisés avec la DA ink/vaix, pleine largeur */
+  .input-vaix {
+    @apply block w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-slate-100 placeholder-slate-500 outline-none transition-all duration-300 hover:border-white/20 focus:border-vaix-cyan/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-vaix-blue/20;
+  }
+  select.input-vaix {
+    @apply cursor-pointer appearance-none pr-10;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+  }
+  .input-vaix option {
+    @apply bg-ink-900 text-slate-200;
+  }
+  textarea.input-vaix {
+    @apply w-full resize-y leading-relaxed;
+  }
 }
 
 /* ---- Animations d'apparition au scroll ---- */

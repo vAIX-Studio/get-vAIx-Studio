@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { betaCta, teamFeatures } from '../data/site';
+import { teamFeatures } from '../data/site';
+import { openBetaModal } from '../composables/useBetaModal';
 import Icon from './Icon.vue';
 
 /**
  * TeamsSection — section « Équipes (Beta) » : cadre spécifique à bordure dégradée
- * présentant les espaces collaboratifs et le CTA « S'inscrire à la beta ».
+ * présentant les espaces collaboratifs et le CTA « S'inscrire à la beta » qui ouvre la modale.
  */
 </script>
 
@@ -50,11 +51,11 @@ import Icon from './Icon.vue';
           </div>
 
           <div class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-            <a :href="betaCta.href" class="btn-primary">
-              <Icon icon="ri-mail-send-line" />
-              {{ betaCta.label }}
-            </a>
-            <p class="text-sm text-slate-500">{{ betaCta.note }}</p>
+            <button type="button" class="btn-primary" @click="openBetaModal">
+              <Icon icon="hugeicons:test-tube-01" />
+              S'inscrire à la beta
+            </button>
+            <p class="text-sm text-slate-500">Accès progressif — liste d'attente par ordre d'inscription.</p>
           </div>
         </div>
       </div>
