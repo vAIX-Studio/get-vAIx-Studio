@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import Icon from './Icon.vue';
 import { useBetaModal } from '../composables/useBetaModal';
 
@@ -7,10 +7,11 @@ import { useBetaModal } from '../composables/useBetaModal';
  * BetaModal — modale d'inscription à la bêta privée (mode Équipe).
  * Convertit le formulaire de src/beta-form.html en template Vue + Tailwind (thème ink/vaix) :
  * fermeture par overlay, croix ou Échap, scroll lock du body, honeypot conservé et
- * soumission locale sans backend (confirmation inline « demande enregistrée »).
+ * soumission réelle via POST JSON (voir useBetaModal.submitBetaRequest) avec états
+ * loading / succès / erreur affichés inline.
  */
 
-const { isOpen, closeBetaModal } = useBetaModal();
+const { isOpen, closeBetaModal, submitState, submitBetaRequest, resetBetaSubmitState } = useBetaModal();
 
 const email = ref('');
 const name = ref('');
@@ -19,8 +20,10 @@ const os = ref('macOS');
 const message = ref('');
 /** Honeypot anti-bot : doit rester vide. */
 const website = ref('');
-const sending = ref(false);
-const submitted = ref(false);
+/** True pendant l'envoi de la requête (désactive le bouton, anti double soumission). */
+const sending = computed(() => submitState.value.status === 'loading');
+/** True quand le backend a confirmé la demande (affiche le panneau de confirmation). */
+const submitted = computed(() => submitState.value.status === 'success');
 
 const teamSizes = [
   { value: '2', label: '2 développeurs' },
@@ -39,8 +42,7 @@ function onKeydown(e: KeyboardEvent): void {
 watch(isOpen, (open) => {
   document.body.style.overflow = open ? 'hidden' : '';
   if (open) {
-    submitted.value = false;
-    sending.value = false;
+    resetBetaSubmitState();
   }
 });
 
@@ -51,16 +53,18 @@ onUnmounted(() => {
 });
 
 /**
- * Soumission locale du formulaire bêta (sans backend) :
- * ignore les bots (honeypot renseigné), simule l'envoi puis affiche la confirmation.
+ * Soumission du formulaire bêta : ignore les bots (honeypot renseigné) puis
+ * délègue l'envoi POST JSON au composable (gestion loading / succès / erreur).
  */
-function onSubmit(): void {
+async function onSubmit(): Promise<void> {
   if (website.value) return;
-  sending.value = true;
-  window.setTimeout(() => {
-    sending.value = false;
-    submitted.value = true;
-  }, 700);
+  await submitBetaRequest({
+    email: email.value.trim(),
+    name: name.value.trim() || undefined,
+    teamSize: teamSize.value,
+    os: os.value,
+    message: message.value.trim() || undefined,
+  });
 }
 </script>
 
@@ -149,6 +153,16 @@ function onSubmit(): void {
                 {{ sending ? 'Envoi en cours…' : "Demander mon accès Bêta" }}
               </button>
 
+              <!-- Message d'erreur (HTTP non-OK, réseau indisponible, e-mail invalide) -->
+              <p
+                v-if="submitState.status === 'error'"
+                class="flex items-start gap-2 rounded-xl border border-vaix-red/40 bg-vaix-red/10 px-3 py-2 text-xs leading-relaxed text-vaix-red"
+                role="alert"
+              >
+                <Icon icon="ri-error-warning-line" class="mt-0.5 shrink-0" />
+                <span>{{ submitState.errorMessage }}</span>
+              </p>
+
               <p class="text-center text-xs text-slate-500">
                 Un souci avec le formulaire ? Écrivez directement à
                 <a
@@ -163,9 +177,9 @@ function onSubmit(): void {
               <span class="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-400/10 text-3xl text-emerald-400">
                 <Icon icon="ri-checkbox-circle-line" />
               </span>
-              <h3 class="font-display text-lg font-bold text-white">Demande enregistrée !</h3>
+              <h3 class="font-display text-lg font-bold text-white">Demande envoyée !</h3>
               <p class="mt-2 max-w-sm text-sm leading-relaxed text-slate-400">
-                Merci{{ name ? ` ${name}` : '' }} — vous recevrez votre clé d'activation par e-mail après validation.
+                {{ submitState.successMessage }}{{ name ? ` Merci ${name}.` : '' }}
               </p>
               <button type="button" class="btn-primary mt-6" @click="closeBetaModal()">
                 <Icon icon="ri-check-line" />
