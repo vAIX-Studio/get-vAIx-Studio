@@ -9,6 +9,7 @@ import TeamsSection from "./components/TeamsSection.vue";
 import StackSection from "./components/StackSection.vue";
 import DownloadSection from "./components/DownloadSection.vue";
 import FooterSection from "./components/FooterSection.vue";
+import BetaModal from "./components/BetaModal.vue";
 
 const visible = ref(false);
 onMounted(() => {
@@ -35,5 +36,6 @@ onMounted(() => {
       <DownloadSection />
     </main>
     <FooterSection />
+    <BetaModal />
   </div>
 </template>
